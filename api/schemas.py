@@ -1,10 +1,11 @@
+
 """
 SERYEN AI — API Schemas
 
-Defines the structure and validation
-of incoming and outgoing API data.
+Defines incoming requests and outgoing responses.
 """
 
+from typing import Optional
 from pydantic import BaseModel, Field
 
 
@@ -17,12 +18,19 @@ class ChatRequest(BaseModel):
         description="The user's message."
     )
 
+    conversation_id: Optional[str] = Field(
+        default=None,
+        max_length=100,
+        description="Existing conversation ID, if available."
+    )
+
 
 class ChatResponse(BaseModel):
     """Response returned by SERYEN."""
 
     ai_name: str
     response: str
+    conversation_id: str
 
 
 class HealthResponse(BaseModel):
