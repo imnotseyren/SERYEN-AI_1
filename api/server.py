@@ -2,15 +2,14 @@
 """
 SERYEN AI — API Server
 
-Provides endpoints for external applications
-to communicate with SERYEN.
+Handles communication between SERYEN
+and external applications such as PELDRA.
 """
 
 from contextlib import asynccontextmanager
 from threading import Lock
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
 
 from core.identity import AI_NAME, MOTTO
 from core.response_engine import (
@@ -24,6 +23,12 @@ from models.model_loader import (
 )
 
 from models.model_config import GENERATION_SETTINGS
+
+from api.schemas import (
+    ChatRequest,
+    ChatResponse,
+    HealthResponse,
+)
 
 
 # =====================================================
@@ -50,7 +55,8 @@ async def lifespan(app: FastAPI):
     try:
         tokenizer, model = load_model()
         model_ready = True
-        print(f"{AI_NAME} is ready.")
+
+        print(f"{AI_NAME} is ready!")
 
     except Exception as error:
         print(f"Model loading failed: {error}")
@@ -71,30 +77,14 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(
     title="SERYEN AI API",
-    description="API for the independent SERYEN AI system.",
+    description="Independent artificial intelligence system.",
     version="0.1.0",
     lifespan=lifespan,
 )
 
 
 # =====================================================
-# REQUEST AND RESPONSE MODELS
-# =====================================================
-
-class ChatRequest(BaseModel):
-    message: str = Field(
-        min_length=1,
-        max_length=4000
-    )
-
-
-class ChatResponse(BaseModel):
-    ai_name: str
-    response: str
-
-
-# =====================================================
-# HEALTH CHECK
+# HOME ENDPOINT
 # =====================================================
 
 @app.get("/")
@@ -107,12 +97,17 @@ def home():
     }
 
 
-@app.get("/health")
+# =====================================================
+# HEALTH ENDPOINT
+# =====================================================
+
+@app.get("/health", response_model=HealthResponse)
 def health():
-    return {
-        "status": "healthy" if model_ready else "not_ready",
-        "model_ready": model_ready,
-    }
+
+    return HealthResponse(
+        status="healthy" if model_ready else "not_ready",
+        model_ready=model_ready,
+    )
 
 
 # =====================================================
@@ -148,13 +143,13 @@ def chat(request: ChatRequest):
         },
     ]
 
-    prompt = tokenizer.apply_chat_template(
-        conversation,
-        tokenize=False,
-        add_generation_prompt=True,
-    )
-
     try:
+        prompt = tokenizer.apply_chat_template(
+            conversation,
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+
         with model_lock:
             response = generate_response(
                 tokenizer,
