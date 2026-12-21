@@ -1,3 +1,4 @@
+
 """
 SERYEN AI — Model Configuration
 """
@@ -10,7 +11,7 @@ MODEL_SETTINGS = {
 }
 
 GENERATION_SETTINGS = {
-    "max_new_tokens": 512,
+    "max_new_tokens": 256,
     "temperature": 0.7,
     "top_p": 0.9,
     "do_sample": True,
