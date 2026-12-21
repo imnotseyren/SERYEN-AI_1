@@ -1,13 +1,10 @@
 """
 SERYEN AI — Model Configuration
-
-Defines the underlying language model.
 """
 
 MODEL_NAME = "Qwen/Qwen3-0.6B"
 
 MODEL_SETTINGS = {
-    "device": "auto",
     "torch_dtype": "auto",
     "trust_remote_code": False,
 }
