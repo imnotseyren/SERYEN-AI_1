@@ -2,8 +2,8 @@
 """
 SERYEN AI — Model Loader
 
-Loads the language model and automatically
-selects available computing hardware.
+Loads the language model and tokenizer,
+using the configured model cache directory.
 """
 
 import torch
@@ -17,6 +17,8 @@ from models.model_config import (
     MODEL_NAME,
     MODEL_SETTINGS,
 )
+
+from config.settings import MODEL_CACHE_DIRECTORY
 
 
 def get_device():
@@ -35,13 +37,16 @@ def load_model():
 
     print("SERYEN AI: Loading model...")
     print(f"Selected device: {device}")
+    print(f"Model cache: {MODEL_CACHE_DIRECTORY}")
 
     tokenizer = AutoTokenizer.from_pretrained(
-        MODEL_NAME
+        MODEL_NAME,
+        cache_dir=MODEL_CACHE_DIRECTORY,
     )
 
     model = AutoModelForCausalLM.from_pretrained(
         MODEL_NAME,
+        cache_dir=MODEL_CACHE_DIRECTORY,
         **MODEL_SETTINGS
     )
 
