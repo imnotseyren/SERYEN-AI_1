@@ -3,41 +3,69 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131b">
-  <title>SERYEN AI</title>
+  <meta name="theme-color" content="#080a12">
+  <meta name="description" content="SERYEN — Beyond Answers. Towards Understanding. An AI companion for learning, reasoning, and discovery.">
+  <title>SERYEN — Beyond Answers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <main class="shell">
-    <header class="topbar">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
       <a class="brand" href="/" aria-label="SERYEN home">
-        <span class="brand-mark">S</span>
-        <span><strong>SERYEN</strong><small>AI ASSISTANT</small></span>
+        <span class="brand-symbol"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>SERYEN</strong><small>INTELLIGENCE, REIMAGINED</small></span>
       </a>
-      <span class="status"><i></i> PRIVATE SESSION</span>
-    </header>
-
-    <section class="welcome" id="welcome">
-      <p class="eyebrow">BEYOND ANSWERS. TOWARDS UNDERSTANDING.</p>
-      <h1>What would you<br><span>like to understand?</span></h1>
-      <p class="intro">Ask questions, explore ideas, and work through difficult topics with SERYEN.</p>
-      <div class="suggestions">
-        <button class="suggestion" data-prompt="Explain a difficult topic in simple steps.">Explain a topic</button>
-        <button class="suggestion" data-prompt="Help me reason through a problem step by step.">Solve a problem</button>
-        <button class="suggestion" data-prompt="Help me make a study plan for a subject.">Make a study plan</button>
+      <button class="new-chat" id="new-chat"><span>＋</span> New conversation</button>
+      <div class="side-label">YOUR SPACE</div>
+      <button class="side-link active" id="home-link"><span class="side-icon">⌂</span> Explore</button>
+      <div class="side-note">
+        <div class="note-orb">✳</div>
+        <strong>Curiosity has no limits.</strong>
+        <p>Ask better questions. Connect new ideas. Understand more.</p>
       </div>
-    </section>
+      <div class="sidebar-bottom">
+        <div class="online"><i></i><span>AI ENGINE</span><b>READY</b></div>
+        <div class="creator">AN ORION PROJECT <span>·</span> v1.0.0</div>
+      </div>
+    </aside>
 
-    <section class="conversation" id="conversation" aria-live="polite"></section>
+    <main class="main-panel">
+      <header class="topbar">
+        <button class="mobile-brand" id="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>WORKSPACE</span><b>/</b><strong>New conversation</strong></div>
+        <div class="top-actions"><span class="private-pill"><i></i> PRIVATE SESSION</span><div class="avatar">S</div></div>
+      </header>
 
-    <form class="composer" id="chat-form">
-      <label class="sr-only" for="message">Message SERYEN</label>
-      <textarea id="message" rows="1" maxlength="4000" placeholder="Message SERYEN..." required></textarea>
-      <button class="send" id="send" type="submit" aria-label="Send message">↑</button>
-      <p class="disclaimer">SERYEN can make mistakes. Check important information.</p>
-    </form>
-    <footer>Developed by ORION <span>·</span> Version 1.0.0</footer>
-  </main>
+      <section class="welcome" id="welcome">
+        <div class="hero-emblem"><div class="emblem-ring ring-a"></div><div class="emblem-ring ring-b"></div><div class="emblem-core"><span></span><span></span><span></span></div><div class="emblem-spark">✦</div></div>
+        <div class="hero-kicker"><span></span> A NEW WAY TO UNDERSTAND <span></span></div>
+        <h1>Ideas become<br><em>understanding.</em></h1>
+        <p class="hero-copy">A space to think deeper, learn freely, and turn your questions into discoveries.</p>
+        <div class="prompt-grid">
+          <button class="prompt-card" data-prompt="Teach me a complex topic in a simple, structured way."><span class="prompt-icon violet">✧</span><span><b>Learn something</b><small>Make a difficult topic feel simple</small></span><i>↗</i></button>
+          <button class="prompt-card" data-prompt="Help me solve a problem by reasoning through it step by step."><span class="prompt-icon blue">⌘</span><span><b>Think it through</b><small>Break a problem into clear steps</small></span><i>↗</i></button>
+          <button class="prompt-card" data-prompt="Help me research a topic and identify what I should investigate."><span class="prompt-icon mint">⌕</span><span><b>Explore an idea</b><small>Follow a question further</small></span><i>↗</i></button>
+          <button class="prompt-card" data-prompt="Create a focused study plan for a subject, with manageable sessions."><span class="prompt-icon amber">◷</span><span><b>Build a study plan</b><small>Turn goals into a clear plan</small></span><i>↗</i></button>
+        </div>
+        <div class="hero-foot"><span>BUILT FOR THE CURIOUS</span><span class="foot-line"></span><span>BEYOND ANSWERS. TOWARDS UNDERSTANDING.</span></div>
+      </section>
+
+      <section class="conversation" id="conversation" aria-live="polite"></section>
+
+      <div class="composer-wrap">
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="message">Message SERYEN</label>
+          <textarea id="message" rows="1" maxlength="4000" placeholder="Ask SERYEN anything..." required></textarea>
+          <div class="composer-bottom"><span class="composer-hint"><span>✦</span> Let curiosity lead.</span><span class="char-count" id="char-count">0 / 4000</span><button class="send" id="send" type="submit" aria-label="Send message">↑</button></div>
+        </form>
+        <p class="disclaimer">SERYEN can make mistakes. Verify important information.</p>
+      </div>
+    </main>
+  </div>
   <script src="/assets/app.js" defer></script>
 </body>
 </html>
