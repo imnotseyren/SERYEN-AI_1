@@ -20,7 +20,7 @@ def _connect(db_path=None):
 
 
 def _chunks(text: str, size: int = 900, overlap: int = 120) -> list[str]:
-    clean = re.sub(r"\\s+", " ", text).strip()
+    clean = re.sub(r"\s+", " ", text).strip()
     result, start = [], 0
     while start < len(clean):
         end = min(len(clean), start + size)
