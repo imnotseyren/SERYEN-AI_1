@@ -38,6 +38,36 @@ async function sendMessage(text){
     if(!response.ok)throw new Error(data.detail||"The request could not be completed.");
     conversationId=data.conversation_id;
     pending.textContent=data.reply;
+    if(Array.isArray(data.citations)&&data.citations.length){
+      const list=document.createElement("div");
+      list.className="citations";
+      const heading=document.createElement("strong");
+      heading.textContent="Sources";
+      list.append(heading);
+      data.citations.forEach((source,index)=>{
+        const row=document.createElement("div");
+        row.className="citation";
+        const label=document.createElement("span");
+        label.textContent=`[${index+1}] ${source.title}`;
+        row.append(label);
+        const details=[source.author,source.publisher,source.published_year].filter(Boolean).join(" · ");
+        if(details){
+          const meta=document.createElement("small");
+          meta.textContent=details;
+          row.append(meta);
+        }
+        if(source.url&&/^https?:\\/\\//i.test(source.url)){
+          const link=document.createElement("a");
+          link.href=source.url;
+          link.target="_blank";
+          link.rel="noopener noreferrer";
+          link.textContent="Open source";
+          row.append(link);
+        }
+        list.append(row);
+      });
+      pending.parentElement.append(list);
+    }
   }catch(error){
     pending.textContent="I couldn't complete that request. "+error.message;
   }finally{
