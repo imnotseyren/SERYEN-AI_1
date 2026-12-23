@@ -1,0 +1,428 @@
+{
+  "version": "1.0",
+  "title": "SERYEN Starter Learning Pack",
+  "provenance": "Original introductory educational material authored for SERYEN by ORION. This pack is not an external reference publication and should not be presented as independently sourced research.",
+  "license": "Original SERYEN instructional text; may be used within the SERYEN project.",
+  "lessons": [
+    {
+      "id": "starter-001",
+      "subject": "Mathematics",
+      "topic": "Number and Operations",
+      "title": "Understanding Whole Numbers",
+      "content": "Whole numbers are 0 and the positive counting numbers. Place value tells how much a digit represents based on its position. The four basic operations are addition, subtraction, multiplication, and division. Order of operations helps evaluate expressions consistently: grouping symbols first, then exponents, multiplication and division from left to right, and addition and subtraction from left to right.",
+      "summary": "Explain place value and apply the four operations.",
+      "learning_objectives": [
+        "Identify place value",
+        "Evaluate numerical expressions"
+      ]
+    },
+    {
+      "id": "starter-002",
+      "subject": "Mathematics",
+      "topic": "Algebra",
+      "title": "Variables and Algebraic Expressions",
+      "content": "A variable is a symbol, often a letter, that represents a number. An algebraic expression combines variables, numbers, and operations. A term is separated from other terms by addition or subtraction. To evaluate an expression, substitute the given value for each variable and follow the order of operations.",
+      "summary": "Read, write, and evaluate basic algebraic expressions.",
+      "learning_objectives": [
+        "Identify variables and terms",
+        "Evaluate expressions by substitution"
+      ]
+    },
+    {
+      "id": "starter-003",
+      "subject": "Mathematics",
+      "topic": "Geometry",
+      "title": "Points, Lines, Angles, and Shapes",
+      "content": "A point marks an exact location. A line extends endlessly in both directions, while a line segment has two endpoints. An angle is formed by two rays with a common endpoint. Common angle types include acute, right, obtuse, and straight angles. Polygons are closed plane figures made of line segments.",
+      "summary": "Recognize basic geometric objects and classify angles.",
+      "learning_objectives": [
+        "Name basic geometric objects",
+        "Classify angles"
+      ]
+    },
+    {
+      "id": "starter-004",
+      "subject": "Mathematics",
+      "topic": "Measurement",
+      "title": "Units and Measurement",
+      "content": "Measurement assigns a number and a unit to a quantity. Length, mass, time, area, and volume use different units. Convert within a measurement system by using equivalent-unit relationships. Always include units and check whether the result is reasonable for the quantity being measured.",
+      "summary": "Choose appropriate units and convert measurements.",
+      "learning_objectives": [
+        "Identify measurement units",
+        "Convert simple metric measurements"
+      ]
+    },
+    {
+      "id": "starter-005",
+      "subject": "Mathematics",
+      "topic": "Statistics and Probability",
+      "title": "Reading Data and Describing Chance",
+      "content": "Statistics involves collecting, organizing, analyzing, and interpreting data. Tables and graphs summarize information. The mean is the arithmetic average, the median is the middle value after ordering data, and the mode is the most frequent value. Probability describes how likely an event is, from impossible to certain.",
+      "summary": "Summarize a data set and describe simple probabilities.",
+      "learning_objectives": [
+        "Find mean, median, and mode",
+        "Interpret basic graphs"
+      ]
+    },
+    {
+      "id": "starter-006",
+      "subject": "Science",
+      "topic": "Scientific Inquiry",
+      "title": "The Scientific Method and Fair Tests",
+      "content": "Scientific inquiry begins with observations and questions. A testable hypothesis is a proposed explanation that can be investigated. In a fair test, the independent variable is changed, the dependent variable is measured, and other relevant conditions are controlled. Repeated trials and clear records make results more reliable.",
+      "summary": "Describe how scientists investigate testable questions.",
+      "learning_objectives": [
+        "Identify variables",
+        "Explain why repeated trials matter"
+      ]
+    },
+    {
+      "id": "starter-007",
+      "subject": "Science",
+      "topic": "Biology",
+      "title": "Cells: The Basic Units of Life",
+      "content": "Cells are the basic structural and functional units of living things. Many cells contain a cell membrane, cytoplasm, and genetic material. In plants, the cell wall provides support and chloroplasts help capture light energy for photosynthesis. Specialized cells perform different jobs in an organism.",
+      "summary": "Describe basic cell structures and their functions.",
+      "learning_objectives": [
+        "Identify major cell parts",
+        "Compare plant and animal cells"
+      ]
+    },
+    {
+      "id": "starter-008",
+      "subject": "Science",
+      "topic": "Chemistry",
+      "title": "Atoms, Elements, and Compounds",
+      "content": "An atom is the smallest unit of an element that retains that element's identity. Atoms contain protons, neutrons, and electrons. An element contains one type of atom. A compound forms when atoms of different elements are chemically bonded in a fixed ratio. Chemical symbols and formulas represent these substances.",
+      "summary": "Distinguish atoms, elements, and compounds.",
+      "learning_objectives": [
+        "Name subatomic particles",
+        "Interpret simple chemical formulas"
+      ]
+    },
+    {
+      "id": "starter-009",
+      "subject": "Science",
+      "topic": "Physics",
+      "title": "Forces and Motion",
+      "content": "A force is a push or pull that can change an object's motion or shape. Motion is described relative to a reference point. Speed is distance traveled per unit of time. Balanced forces do not change an object's motion, while an unbalanced net force causes a change in motion.",
+      "summary": "Explain how forces affect motion and calculate average speed.",
+      "learning_objectives": [
+        "Distinguish balanced and unbalanced forces",
+        "Use speed = distance ÷ time"
+      ]
+    },
+    {
+      "id": "starter-010",
+      "subject": "Science",
+      "topic": "Earth and Space Science",
+      "title": "Earth's Layers and Plate Movement",
+      "content": "Earth has a crust, mantle, outer core, and inner core. The rigid lithosphere is broken into tectonic plates that move slowly over the softer upper mantle. Interactions at plate boundaries can form mountains, trenches, volcanoes, and earthquakes. These processes reshape Earth's surface over long periods.",
+      "summary": "Describe Earth's main layers and explain plate interactions.",
+      "learning_objectives": [
+        "Name Earth's layers",
+        "Identify divergent, convergent, and transform boundaries"
+      ]
+    },
+    {
+      "id": "starter-011",
+      "subject": "Technology and Computing",
+      "topic": "Computer Fundamentals",
+      "title": "How Computers Process Information",
+      "content": "A computer accepts input, processes data according to instructions, stores information, and produces output. Hardware refers to physical components such as the processor, memory, keyboard, and display. Software consists of programs and instructions. Operating systems coordinate hardware and provide services for applications.",
+      "summary": "Explain the input-process-output model and distinguish hardware from software.",
+      "learning_objectives": [
+        "Identify basic computer components",
+        "Describe the role of an operating system"
+      ]
+    },
+    {
+      "id": "starter-012",
+      "subject": "Technology and Computing",
+      "topic": "Programming",
+      "title": "Algorithms and Basic Programming",
+      "content": "An algorithm is a finite sequence of clear steps for solving a problem. A program expresses instructions in a language a computer can execute. Common building blocks include sequence, selection, and repetition. Testing with different inputs helps reveal mistakes, while debugging is the process of finding and correcting them.",
+      "summary": "Describe algorithms and the basic structures used in programs.",
+      "learning_objectives": [
+        "Write a simple step-by-step algorithm",
+        "Recognize sequence, selection, and repetition"
+      ]
+    },
+    {
+      "id": "starter-013",
+      "subject": "Technology and Computing",
+      "topic": "Data and Information",
+      "title": "Data, Information, and File Formats",
+      "content": "Data are recorded facts or observations. Information is data organized and interpreted to provide meaning. Digital files use formats that indicate how information is encoded, such as text, image, audio, or spreadsheet formats. Good data practices include clear naming, accurate records, backups, and attention to privacy.",
+      "summary": "Distinguish data from information and identify common file types.",
+      "learning_objectives": [
+        "Explain the data-information difference",
+        "Choose suitable file formats"
+      ]
+    },
+    {
+      "id": "starter-014",
+      "subject": "Technology and Computing",
+      "topic": "Digital Citizenship",
+      "title": "Responsible Digital Citizenship",
+      "content": "Digital citizenship means using technology safely, respectfully, and responsibly. Protect personal information, use strong unique passwords, question suspicious messages, and communicate respectfully. Before sharing information, check its accuracy and consider its effects on others. Respect copyright and give credit when using other people's work.",
+      "summary": "Apply safe, ethical, and respectful online practices.",
+      "learning_objectives": [
+        "Recognize privacy risks",
+        "Explain responsible sharing and attribution"
+      ]
+    },
+    {
+      "id": "starter-015",
+      "subject": "Technology and Computing",
+      "topic": "Engineering",
+      "title": "The Engineering Design Process",
+      "content": "Engineering uses science, mathematics, and practical reasoning to solve problems. A common design process is to define a need, research constraints, imagine solutions, plan, build, test, and improve. Engineers compare designs using criteria such as safety, reliability, cost, and performance.",
+      "summary": "Describe an iterative process for designing solutions.",
+      "learning_objectives": [
+        "Identify design criteria and constraints",
+        "Explain why prototypes are tested"
+      ]
+    },
+    {
+      "id": "starter-016",
+      "subject": "Languages and Communication",
+      "topic": "Reading",
+      "title": "Active Reading and Understanding Text",
+      "content": "Active reading involves setting a purpose, previewing a text, asking questions, identifying key ideas, and checking understanding. Main ideas express what a section is mostly about, while supporting details explain or provide evidence for them. Readers can use context clues to infer unfamiliar word meanings.",
+      "summary": "Use reading strategies to identify central ideas and supporting details.",
+      "learning_objectives": [
+        "Identify a text's main idea",
+        "Use context clues"
+      ]
+    },
+    {
+      "id": "starter-017",
+      "subject": "Languages and Communication",
+      "topic": "Writing",
+      "title": "Planning and Drafting Clear Paragraphs",
+      "content": "Clear writing begins with a purpose and an intended audience. A paragraph usually develops one main idea through a topic sentence, supporting details, and a closing sentence. Revising improves ideas and organization; editing checks grammar, spelling, punctuation, and word choice.",
+      "summary": "Organize a focused paragraph and revise it for clarity.",
+      "learning_objectives": [
+        "Write a topic sentence",
+        "Revise supporting details"
+      ]
+    },
+    {
+      "id": "starter-018",
+      "subject": "Languages and Communication",
+      "topic": "Grammar",
+      "title": "Parts of Speech and Sentence Structure",
+      "content": "Grammar describes how words combine to communicate meaning. Nouns name people, places, things, or ideas; verbs express actions or states; adjectives describe nouns; and adverbs modify verbs, adjectives, or other adverbs. A complete sentence expresses a complete thought and typically contains a subject and predicate.",
+      "summary": "Recognize common parts of speech and complete sentences.",
+      "learning_objectives": [
+        "Identify nouns, verbs, adjectives, and adverbs",
+        "Distinguish complete sentences from fragments"
+      ]
+    },
+    {
+      "id": "starter-019",
+      "subject": "Languages and Communication",
+      "topic": "Literature",
+      "title": "Literary Elements: Plot, Character, and Theme",
+      "content": "Literature uses language to tell stories and explore ideas. Plot is the sequence of events, characters are the people or figures in a story, setting is when and where it happens, and conflict is a central struggle. Theme is an idea about life or human experience developed through the text.",
+      "summary": "Identify key elements of a literary work.",
+      "learning_objectives": [
+        "Describe plot and setting",
+        "Distinguish theme from topic"
+      ]
+    },
+    {
+      "id": "starter-020",
+      "subject": "Languages and Communication",
+      "topic": "Speaking and Listening",
+      "title": "Effective Speaking and Active Listening",
+      "content": "Effective communication depends on a clear message, an appropriate audience, and respectful delivery. Speakers organize ideas, use understandable language, and support points with examples. Active listeners pay attention, avoid interrupting, ask relevant questions, and summarize what they understood.",
+      "summary": "Practice clear speaking and respectful listening.",
+      "learning_objectives": [
+        "Organize a short explanation",
+        "Use active-listening strategies"
+      ]
+    },
+    {
+      "id": "starter-021",
+      "subject": "Social Studies",
+      "topic": "History",
+      "title": "Using Historical Evidence",
+      "content": "History studies people and events of the past using evidence such as documents, objects, images, and oral accounts. Primary sources come from the time being studied or from participants; secondary sources interpret or analyze the past. Historians compare sources and consider context, perspective, and reliability.",
+      "summary": "Distinguish source types and explain how historians evaluate evidence.",
+      "learning_objectives": [
+        "Identify primary and secondary sources",
+        "Consider perspective and context"
+      ]
+    },
+    {
+      "id": "starter-022",
+      "subject": "Social Studies",
+      "topic": "Geography",
+      "title": "Maps, Location, and Human-Environment Interaction",
+      "content": "Geography examines places, environments, and relationships between people and the world around them. Maps use symbols, scale, direction, and legends to represent locations. Physical geography studies natural features and processes, while human geography studies populations, cultures, settlements, and activities.",
+      "summary": "Interpret basic map features and describe geographic relationships.",
+      "learning_objectives": [
+        "Read a map legend and scale",
+        "Distinguish physical and human geography"
+      ]
+    },
+    {
+      "id": "starter-023",
+      "subject": "Social Studies",
+      "topic": "Civics",
+      "title": "Citizenship, Rights, and Responsibilities",
+      "content": "Civics studies how communities and governments work. Citizens have rights protected by laws and also responsibilities such as following just laws, respecting others, staying informed, and participating constructively in community life. Democratic systems use institutions and processes to make public decisions.",
+      "summary": "Explain basic civic rights, responsibilities, and participation.",
+      "learning_objectives": [
+        "Define citizenship",
+        "Give examples of responsible civic participation"
+      ]
+    },
+    {
+      "id": "starter-024",
+      "subject": "Social Studies",
+      "topic": "Economics",
+      "title": "Scarcity, Choices, and Opportunity Cost",
+      "content": "Economics studies how people and societies make choices about limited resources. Scarcity means resources are insufficient to satisfy every want. A choice involves trade-offs, and opportunity cost is the value of the next-best alternative given up. Needs, wants, incentives, and resources influence decisions.",
+      "summary": "Explain scarcity and opportunity cost using everyday examples.",
+      "learning_objectives": [
+        "Define scarcity",
+        "Identify opportunity cost"
+      ]
+    },
+    {
+      "id": "starter-025",
+      "subject": "Social Studies",
+      "topic": "Culture and Society",
+      "title": "Culture, Identity, and Social Groups",
+      "content": "Culture includes shared practices, beliefs, values, languages, arts, and traditions. Cultures are dynamic and can change through interaction, migration, technology, and new ideas. Studying societies respectfully means avoiding stereotypes and recognizing diversity within groups.",
+      "summary": "Describe elements of culture and explain cultural change respectfully.",
+      "learning_objectives": [
+        "Identify elements of culture",
+        "Recognize diversity within societies"
+      ]
+    },
+    {
+      "id": "starter-026",
+      "subject": "Arts and Culture",
+      "topic": "Visual Arts",
+      "title": "Elements of Visual Art",
+      "content": "Artists use elements such as line, shape, form, color, value, texture, and space to create images. Principles such as balance, contrast, emphasis, rhythm, pattern, and unity describe how elements are organized. Observing these choices helps viewers explain how an artwork communicates.",
+      "summary": "Identify visual elements and principles in artworks.",
+      "learning_objectives": [
+        "Name key elements of art",
+        "Describe balance and contrast"
+      ]
+    },
+    {
+      "id": "starter-027",
+      "subject": "Arts and Culture",
+      "topic": "Music",
+      "title": "Sound, Rhythm, Melody, and Harmony",
+      "content": "Music organizes sound and silence. Rhythm arranges sounds in time, beat provides a steady pulse, and tempo describes speed. Melody is a sequence of pitches heard as a musical idea, while harmony occurs when pitches sound together. Dynamics describe levels of loudness and softness.",
+      "summary": "Describe basic musical elements when listening to music.",
+      "learning_objectives": [
+        "Distinguish beat and rhythm",
+        "Identify melody, harmony, tempo, and dynamics"
+      ]
+    },
+    {
+      "id": "starter-028",
+      "subject": "Arts and Culture",
+      "topic": "Performance",
+      "title": "Elements of Performance",
+      "content": "Performance communicates ideas and stories through actions presented to an audience. Theatre, dance, and other performance forms use space, time, energy, movement, voice, and expression. Performers rehearse, collaborate, and respond to feedback to make a presentation clear and effective.",
+      "summary": "Identify common elements used in live performance.",
+      "learning_objectives": [
+        "Describe movement and expression",
+        "Explain the role of rehearsal"
+      ]
+    },
+    {
+      "id": "starter-029",
+      "subject": "Arts and Culture",
+      "topic": "Media Literacy",
+      "title": "Understanding Media Messages",
+      "content": "Media literacy is the ability to access, analyze, evaluate, and create media. Messages are shaped by their purpose, audience, format, and point of view. Check who created a message, what evidence it uses, what may be missing, and whether other reliable sources support its claims.",
+      "summary": "Evaluate media messages and identify their purpose and evidence.",
+      "learning_objectives": [
+        "Identify purpose and audience",
+        "Check claims against other sources"
+      ]
+    },
+    {
+      "id": "starter-030",
+      "subject": "Arts and Culture",
+      "topic": "Design",
+      "title": "Design Principles and Problem Solving",
+      "content": "Design combines purpose, function, and visual communication. Designers consider the needs of users and constraints such as materials, time, accessibility, and cost. Contrast, alignment, repetition, proximity, hierarchy, and balance help organize information so that it is easier to understand and use.",
+      "summary": "Apply basic design principles to communicate information clearly.",
+      "learning_objectives": [
+        "Identify hierarchy and alignment",
+        "Explain how design serves users"
+      ]
+    },
+    {
+      "id": "starter-031",
+      "subject": "Health and Physical Education",
+      "topic": "Health Literacy",
+      "title": "Making Informed Health Decisions",
+      "content": "Health literacy is the ability to find, understand, and use reliable health information. Health decisions can involve physical, mental, and social well-being. Check the qualifications of information sources, distinguish evidence from opinion, and ask a trusted qualified adult or health professional when a personal health concern needs attention.",
+      "summary": "Explain how reliable information supports health decisions.",
+      "learning_objectives": [
+        "Identify trustworthy health information",
+        "Distinguish evidence from opinion"
+      ]
+    },
+    {
+      "id": "starter-032",
+      "subject": "Health and Physical Education",
+      "topic": "Movement",
+      "title": "Movement Skills and Physical Activity",
+      "content": "Movement skills include locomotor actions such as walking and jumping, non-locomotor actions such as bending and twisting, and manipulative skills such as throwing and catching. Regular, age-appropriate physical activity supports health, coordination, and well-being. Activities should be adapted to ability and performed with attention to safety.",
+      "summary": "Classify movement skills and describe safe participation.",
+      "learning_objectives": [
+        "Identify movement-skill categories",
+        "Explain basic activity safety"
+      ]
+    },
+    {
+      "id": "starter-033",
+      "subject": "Health and Physical Education",
+      "topic": "Sports",
+      "title": "Rules, Skills, and Sportsmanship",
+      "content": "Sports involve physical skills, rules, strategies, and cooperation. Learning a sport includes practicing fundamental techniques, understanding fair play, and communicating with teammates. Good sportsmanship means respecting opponents, officials, teammates, and the rules regardless of the result.",
+      "summary": "Explain how rules, skills, teamwork, and fair play support sport.",
+      "learning_objectives": [
+        "Describe basic sportsmanship",
+        "Explain why rules matter"
+      ]
+    },
+    {
+      "id": "starter-034",
+      "subject": "Health and Physical Education",
+      "topic": "Safety",
+      "title": "Everyday Safety and Risk Awareness",
+      "content": "Safety involves noticing hazards, assessing possible harm, and choosing sensible ways to reduce risk. Follow instructions, use protective equipment when appropriate, and seek help from a responsible adult in emergencies. Prevention includes keeping spaces orderly and knowing safe procedures for common settings.",
+      "summary": "Recognize everyday hazards and describe prevention steps.",
+      "learning_objectives": [
+        "Identify common hazards",
+        "Explain when and how to seek help"
+      ]
+    },
+    {
+      "id": "starter-035",
+      "subject": "Health and Physical Education",
+      "topic": "Well-being",
+      "title": "Understanding Overall Well-being",
+      "content": "Well-being includes physical, emotional, mental, and social dimensions. Helpful foundations include adequate rest, balanced meals, supportive relationships, enjoyable activity, and ways to manage everyday stress. People differ, and support from trusted adults or qualified professionals can help when challenges become difficult.",
+      "summary": "Describe different dimensions of well-being and supportive habits.",
+      "learning_objectives": [
+        "Identify dimensions of well-being",
+        "Name healthy sources of support"
+      ]
+    }
+  ]
+}
