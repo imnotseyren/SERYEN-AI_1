@@ -48,7 +48,7 @@ def test_chat_returns_reply_and_reuses_conversation(monkeypatch):
     assert first.json()["assistant"] == "SERYEN"
     assert second.status_code == 200
     assert len(seen_messages) == 2
-    assert seen_messages[1][-2]["content"] == "Hello"
+    assert seen_messages[1][-3]["content"] == "Hello"
 
 
 def test_blank_chat_message_is_rejected():
