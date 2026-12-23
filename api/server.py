@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 
 from api.schemas import (
     ChatRequest, ChatResponse, HealthResponse, KnowledgeDocumentRequest,
-    KnowledgeSearchResponse,
+    KnowledgeLessonRequest, KnowledgeSearchResponse,
 )
 from config.settings import settings
 from core.conversation import conversation_store
