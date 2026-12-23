@@ -50,3 +50,12 @@ class KnowledgeSearchResponse(BaseModel):
     query: str
     results: list[dict]
     total_documents: int
+
+
+class KnowledgeLessonRequest(BaseModel):
+    title: str = Field(min_length=1, max_length=300)
+    content: str = Field(min_length=1, max_length=100000)
+    subject: str = Field(min_length=1, max_length=120)
+    topic: str = Field(min_length=1, max_length=160)
+    summary: str = Field(default="", max_length=1000)
+    learning_objectives: list[str] = Field(default_factory=list, max_length=12)
