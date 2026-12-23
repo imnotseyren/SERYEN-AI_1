@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <title>SERYEN AI</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SERYEN home">
+        <span class="brand-mark">S</span>
+        <span><strong>SERYEN</strong><small>AI ASSISTANT</small></span>
+      </a>
+      <span class="status"><i></i> PRIVATE SESSION</span>
+    </header>
+
+    <section class="welcome" id="welcome">
+      <p class="eyebrow">BEYOND ANSWERS. TOWARDS UNDERSTANDING.</p>
+      <h1>What would you<br><span>like to understand?</span></h1>
+      <p class="intro">Ask questions, explore ideas, and work through difficult topics with SERYEN.</p>
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="Explain a difficult topic in simple steps.">Explain a topic</button>
+        <button class="suggestion" data-prompt="Help me reason through a problem step by step.">Solve a problem</button>
+        <button class="suggestion" data-prompt="Help me make a study plan for a subject.">Make a study plan</button>
+      </div>
+    </section>
+
+    <section class="conversation" id="conversation" aria-live="polite"></section>
+
+    <form class="composer" id="chat-form">
+      <label class="sr-only" for="message">Message SERYEN</label>
+      <textarea id="message" rows="1" maxlength="4000" placeholder="Message SERYEN..." required></textarea>
+      <button class="send" id="send" type="submit" aria-label="Send message">↑</button>
+      <p class="disclaimer">SERYEN can make mistakes. Check important information.</p>
+    </form>
+    <footer>Developed by ORION <span>·</span> Version 1.0.0</footer>
+  </main>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>
