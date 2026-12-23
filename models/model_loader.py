@@ -1,6 +1,5 @@
 """Lazy Transformers model loader with CPU fallback."""
 from threading import Lock
-from typing import Optional
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -23,6 +22,8 @@ def load_model():
         if _model is not None:
             return _tokenizer, _model, _device
 
+        # The default keeps CPU inference predictable on small machines.
+        torch.set_num_threads(int(__import__("os").getenv("SERYEN_CPU_THREADS", "1")))
         _device = "cuda" if torch.cuda.is_available() else "cpu"
         _tokenizer = AutoTokenizer.from_pretrained(
             MODEL_NAME, trust_remote_code=True
@@ -62,5 +63,4 @@ def generate_reply(messages, generation_config):
     with _generation_lock, torch.inference_mode():
         output = model.generate(**inputs, **generation_config)
     new_tokens = output[0][inputs["input_ids"].shape[1]:]
-    answer = tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
-    return answer
+    return tokenizer.decode(new_tokens, skip_special_tokens=True).strip()
