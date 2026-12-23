@@ -84,8 +84,8 @@ Run `python scripts/smoke_test_model.py` to download/load the configured Hugging
 - `GET /health` — service and model-load status
 - `POST /chat` — chat with optional conversation ID; response includes citations
 - `DELETE /conversations/{conversation_id}` — clear a session
-- `GET /knowledge/catalog` — subject/topic catalog
-- `POST /knowledge/documents` — ingest a reference document
+- `GET /knowledge/catalog` — subject/topic/lesson catalog
+- `POST /knowledge/lessons` — create a structured lesson linked to a subject and topic\n- `GET /knowledge/lessons?subject=Science&topic=Biology` — list lessons\n- `POST /knowledge/documents` — ingest a reference document
 - `GET /knowledge/search?q=...` — search reference passages
 
 ## Deployment and privacy
