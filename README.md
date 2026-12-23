@@ -29,7 +29,7 @@ SERYEN's knowledge feature has three connected parts:
 2. **Reference library** — educational documents are stored in SQLite with title, subject, topic, author, publisher, URL, publication year, and description metadata.
 3. **Retrieval-augmented generation (RAG)** — documents are split into overlapping text chunks, indexed with SQLite FTS5 when available, retrieved for relevant chat prompts, and returned as source citations in the API and chat interface.
 
-The database is created automatically at `data/ser yen_knowledge.db` (actual filename: `seryen_knowledge.db`). It is local runtime data and is not committed to Git. Back it up if you add documents you want to keep.
+The database is created automatically at `data/seryen_knowledge.db`. It is local runtime data and is not committed to Git. Back it up if you add documents you want to keep.
 
 ### Add a reference document
 
