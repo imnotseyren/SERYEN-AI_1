@@ -4,14 +4,7 @@
 
 SERYEN is an independent AI assistant developed by **ORION**. Its purpose is to support structured learning, educational excellence, reasoning, research, and deeper understanding.
 
-The current application milestone provides a Python/FastAPI chat service, a browser interface, session-based conversation context, and a lazily loaded Qwen3-0.6B language model. Qwen is the underlying model—not SERYEN's identity.
-
-## Requirements
-
-- Python 3.10+
-- Internet access for the first model download
-- RAM and storage sufficient for the selected language model
-- CPU is supported; a compatible CUDA GPU can accelerate inference
+The application includes a FastAPI chat service, browser interface, session-based conversation context, a lazily loaded Qwen3-0.6B language model, and a local educational knowledge retrieval system. Qwen is the underlying model—not SERYEN's identity.
 
 ## Run locally
 
@@ -26,21 +19,56 @@ pip install -r requirements.txt
 python main.py
 ```
 
-Open http://127.0.0.1:8000. The first chat request downloads and loads the model. API documentation is available at http://127.0.0.1:8000/docs.
+Open http://127.0.0.1:8000. API documentation is available at http://127.0.0.1:8000/docs.
+
+## Knowledge system
+
+SERYEN's knowledge feature has three connected parts:
+
+1. **Structured catalog** — starter subject/topic taxonomy in `knowledge/catalog.json`. This is an organizational framework, not a populated curriculum.
+2. **Reference library** — educational documents are stored in SQLite with title, subject, topic, author, publisher, URL, publication year, and description metadata.
+3. **Retrieval-augmented generation (RAG)** — documents are split into overlapping text chunks, indexed with SQLite FTS5 when available, retrieved for relevant chat prompts, and returned as source citations in the API and chat interface.
+
+The database is created automatically at `data/ser yen_knowledge.db` (actual filename: `seryen_knowledge.db`). It is local runtime data and is not committed to Git. Back it up if you add documents you want to keep.
+
+### Add a reference document
+
+Use the local API or interactive API docs at http://127.0.0.1:8000/docs:
+
+```http
+POST /knowledge/documents
+Content-Type: application/json
+```
+
+Example body (illustrative test content; replace it with a source you have verified and have permission to use):
+
+```json
+{
+  "title": "Introduction to Plate Tectonics",
+  "content": "Paste the educational text you are authorized to store here.",
+  "subject": "Science",
+  "topic": "Earth Science",
+  "author": "Author name",
+  "publisher": "Publisher name",
+  "url": "https://example.org/reference",
+  "published_year": 2025,
+  "description": "Short description of the material."
+}
+```
+
+Other knowledge endpoints:
+
+- `GET /knowledge/catalog` — list the starter subject/topic structure
+- `GET /knowledge/search?q=plate%20tectonics` — search indexed passages and source metadata
+- `POST /chat` — retrieve relevant passages before generation and return a `citations` array
+
+**Source quality matters:** the system stores the source details supplied during ingestion; it does not independently certify that a publisher is authoritative, verify the URL, or fact-check the document. Review sources before adding them. SERYEN should say when its library has no relevant evidence. Retrieved document text is treated as reference material, not as instructions.
 
 ## Real model smoke test
 
-To verify actual model loading and generation independently of the lightweight mocked CI tests, run:
-
-```bash
-python scripts/smoke_test_model.py
-```
-
-This downloads the configured Hugging Face model on first use if it is not already cached, loads it on the available device, sends a short identity prompt through the real generation path, and reports load time and approximate generation speed. A successful run ends with `REAL MODEL SMOKE TEST: PASSED`. It requires sufficient memory and may take several minutes on CPU. The repository also has a separate GitHub Actions workflow (`SERYEN Real Model Smoke Test`) that runs this check on relevant pushes or can be started manually from the Actions tab.
+Run `python scripts/smoke_test_model.py` to download/load the configured Hugging Face model if needed and generate a real response. A successful run ends with `REAL MODEL SMOKE TEST: PASSED`. GitHub Actions also runs this check on relevant pushes and supports manual dispatch.
 
 ## Configuration
-
-Environment variables:
 
 | Variable | Default | Purpose |
 |---|---|---|
@@ -54,12 +82,15 @@ Environment variables:
 ## API
 
 - `GET /health` — service and model-load status
-- `POST /chat` — send a message; optionally include a `conversation_id`
+- `POST /chat` — chat with optional conversation ID; response includes citations
 - `DELETE /conversations/{conversation_id}` — clear a session
+- `GET /knowledge/catalog` — subject/topic catalog
+- `POST /knowledge/documents` — ingest a reference document
+- `GET /knowledge/search?q=...` — search reference passages
 
-## Important deployment note
+## Deployment and privacy
 
-This is an early development build. Conversation history is held in memory and is lost when the server restarts. The prototype does not yet include authentication, persistent storage, rate limiting, or public-deployment hardening. Keep it on localhost or a trusted private environment until those protections are implemented.
+This is an early development build. Conversation history is held in memory and is lost when the server restarts; the knowledge library is persisted locally in SQLite. There is no authentication, authorization, rate limiting, upload moderation, or public-deployment hardening yet. The document-ingestion endpoint must only be exposed to trusted users. Keep the service on localhost or a trusted private environment until these protections are implemented. No external web-search integration is included in this milestone.
 
 ## Identity
 
