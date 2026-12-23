@@ -49,6 +49,19 @@ def add_knowledge_document(payload: KnowledgeDocumentRequest):
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
+@app.post("/knowledge/lessons")
+def add_knowledge_lesson(payload: KnowledgeLessonRequest):
+    try:
+        return knowledge_library.add_lesson(**payload.model_dump())
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.get("/knowledge/lessons")
+def list_knowledge_lessons(subject: str = "", topic: str = ""):
+    return {"lessons": knowledge_library.list_lessons(subject=subject, topic=topic)}
+
+
 @app.get("/knowledge/search", response_model=KnowledgeSearchResponse)
 def search_knowledge(q: str = Query(min_length=2, max_length=300),
                      limit: int = Query(default=5, ge=1, le=10)):
