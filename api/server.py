@@ -1,4 +1,5 @@
 """FastAPI server and same-origin web interface for SERYEN AI."""
+import logging
 from pathlib import Path
 from uuid import uuid4
 
@@ -11,6 +12,8 @@ from config.settings import settings
 from core.conversation import conversation_store
 from core.identity import SERYEN_NAME, SERYEN_VERSION
 from core.response_engine import is_model_loaded, respond
+
+logger = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTEND = ROOT / "frontend"
@@ -50,6 +53,7 @@ def chat(payload: ChatRequest):
     try:
         reply = respond(messages)
     except Exception as exc:
+        logger.exception("SERYEN response generation failed")
         raise HTTPException(
             status_code=503,
             detail="SERYEN could not load or run its language model. Check the server logs.",
