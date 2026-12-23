@@ -53,6 +53,12 @@ class KnowledgeLibrary:
                 document_id INTEGER NOT NULL REFERENCES documents(id) ON DELETE CASCADE,
                 chunk_index INTEGER NOT NULL, content TEXT NOT NULL)""")
             db.execute("CREATE INDEX IF NOT EXISTS idx_chunks_document ON chunks(document_id)")
+            db.execute("""CREATE TABLE IF NOT EXISTS lessons (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                document_id INTEGER NOT NULL REFERENCES documents(id),
+                subject TEXT NOT NULL, topic TEXT NOT NULL, title TEXT NOT NULL,
+                summary TEXT NOT NULL DEFAULT '', learning_objectives TEXT NOT NULL DEFAULT '[]',
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)""")
             try:
                 db.execute("CREATE VIRTUAL TABLE IF NOT EXISTS chunks_fts USING fts5(content, content='chunks', content_rowid='id')")
                 db.execute("""CREATE TRIGGER IF NOT EXISTS chunks_ai AFTER INSERT ON chunks BEGIN
@@ -107,6 +113,43 @@ class KnowledgeLibrary:
                     FROM chunks c JOIN documents d ON d.id = c.document_id
                     WHERE {clauses} LIMIT ?""", params).fetchall()
         return [dict(row) for row in rows]
+
+    def add_lesson(self, *, title, content, subject, topic, summary="", learning_objectives=None):
+        if not subject.strip() or not topic.strip():
+            raise ValueError("A lesson must belong to a subject and topic.")
+        document = self.add_document(
+            title=title, content=content, subject=subject, topic=topic,
+            author="SERYEN AI", publisher="ORION",
+            description=summary or "Structured lesson authored for the SERYEN knowledge library."
+        )
+        objectives = json.dumps(learning_objectives or [], ensure_ascii=False)
+        with _connect(self.db_path) as db:
+            cursor = db.execute("""INSERT INTO lessons
+                (document_id, subject, topic, title, summary, learning_objectives)
+                VALUES (?, ?, ?, ?, ?, ?)""",
+                (document["document_id"], subject.strip(), topic.strip(),
+                 title.strip(), summary.strip(), objectives))
+            lesson_id = int(cursor.lastrowid)
+        return {"lesson_id": lesson_id, "document_id": document["document_id"],
+                "title": title.strip(), "subject": subject.strip(), "topic": topic.strip()}
+
+    def list_lessons(self, subject: str = "", topic: str = "") -> list[dict[str, Any]]:
+        clauses, params = [], []
+        if subject.strip():
+            clauses.append("subject = ?")
+            params.append(subject.strip())
+        if topic.strip():
+            clauses.append("topic = ?")
+            params.append(topic.strip())
+        where = (" WHERE " + " AND ".join(clauses)) if clauses else ""
+        with _connect(self.db_path) as db:
+            rows = db.execute("SELECT * FROM lessons" + where + " ORDER BY subject, topic, title", params).fetchall()
+        results = []
+        for row in rows:
+            item = dict(row)
+            item["learning_objectives"] = json.loads(item["learning_objectives"])
+            results.append(item)
+        return results
 
     def document_count(self):
         with _connect(self.db_path) as db:
