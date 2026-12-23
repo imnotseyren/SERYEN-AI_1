@@ -1,4 +1,6 @@
 """Lazy Transformers model loader with CPU fallback."""
+import gc
+import os
 from threading import Lock
 
 import torch
@@ -22,12 +24,15 @@ def load_model():
         if _model is not None:
             return _tokenizer, _model, _device
 
-        # The default keeps CPU inference predictable on small machines.
-        torch.set_num_threads(int(__import__("os").getenv("SERYEN_CPU_THREADS", "1")))
-        _device = "cuda" if torch.cuda.is_available() else "cpu"
+        # Keep CPU inference predictable on small machines.
+        torch.set_num_threads(int(os.getenv("SERYEN_CPU_THREADS", "1")))
+        requested_device = "cuda" if torch.cuda.is_available() else "cpu"
+        _device = requested_device
+
         _tokenizer = AutoTokenizer.from_pretrained(
             MODEL_NAME, trust_remote_code=True
         )
+
         try:
             _model = AutoModelForCausalLM.from_pretrained(
                 MODEL_NAME,
@@ -35,9 +40,17 @@ def load_model():
                 low_cpu_mem_usage=True,
                 trust_remote_code=True,
             )
+            _model.to(requested_device)
         except (RuntimeError, MemoryError):
-            if _device == "cpu":
+            # CUDA out-of-memory can happen during .to(), not only during
+            # from_pretrained(). Retry on CPU if CUDA was the requested device.
+            if requested_device != "cuda":
                 raise
+            _model = None
+            gc.collect()
+            empty_cache = getattr(torch.cuda, "empty_cache", None)
+            if empty_cache is not None:
+                empty_cache()
             _device = "cpu"
             _model = AutoModelForCausalLM.from_pretrained(
                 MODEL_NAME,
@@ -45,8 +58,8 @@ def load_model():
                 low_cpu_mem_usage=True,
                 trust_remote_code=True,
             )
+            _model.to("cpu")
 
-        _model.to(_device)
         _model.eval()
         return _tokenizer, _model, _device
 
