@@ -44,3 +44,22 @@ def test_knowledge_catalog_endpoint():
     response = client.get("/knowledge/catalog")
     assert response.status_code == 200
     assert response.json()["subjects"]
+
+
+def test_lesson_api_creates_and_lists_structured_lesson(tmp_path, monkeypatch):
+    monkeypatch.setattr(server, "knowledge_library", KnowledgeLibrary(tmp_path / "lesson-api.db"))
+    created = client.post("/knowledge/lessons", json={
+        "title": "Introduction to Fractions",
+        "content": "A fraction represents part of a whole.",
+        "subject": "Mathematics",
+        "topic": "Number and Operations",
+        "summary": "Learn what fractions represent.",
+        "learning_objectives": ["Identify numerator and denominator"],
+    })
+    assert created.status_code == 200
+    assert created.json()["title"] == "Introduction to Fractions"
+    listed = client.get("/knowledge/lessons", params={"subject": "Mathematics"})
+    assert listed.status_code == 200
+    assert listed.json()["lessons"][0]["learning_objectives"] == [
+        "Identify numerator and denominator"
+    ]
