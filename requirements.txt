@@ -1,9 +1,0 @@
-
-torch
-transformers
-accelerate
-safetensors
-sentencepiece
-fastapi
-uvicorn[standard]
-pytest
