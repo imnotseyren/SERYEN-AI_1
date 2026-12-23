@@ -6,77 +6,217 @@
       "id": "mathematics",
       "name": "Mathematics",
       "topics": [
-        "Number and Operations",
-        "Algebra",
-        "Geometry",
-        "Measurement",
-        "Statistics and Probability"
+        {
+          "id": "mathematics-1",
+          "name": "Number and Operations",
+          "lessons": []
+        },
+        {
+          "id": "mathematics-2",
+          "name": "Algebra",
+          "lessons": []
+        },
+        {
+          "id": "mathematics-3",
+          "name": "Geometry",
+          "lessons": []
+        },
+        {
+          "id": "mathematics-4",
+          "name": "Measurement",
+          "lessons": []
+        },
+        {
+          "id": "mathematics-5",
+          "name": "Statistics and Probability",
+          "lessons": []
+        }
       ]
     },
     {
       "id": "science",
       "name": "Science",
       "topics": [
-        "Scientific Inquiry",
-        "Biology",
-        "Chemistry",
-        "Physics",
-        "Earth and Space Science"
+        {
+          "id": "science-1",
+          "name": "Scientific Inquiry",
+          "lessons": []
+        },
+        {
+          "id": "science-2",
+          "name": "Biology",
+          "lessons": []
+        },
+        {
+          "id": "science-3",
+          "name": "Chemistry",
+          "lessons": []
+        },
+        {
+          "id": "science-4",
+          "name": "Physics",
+          "lessons": []
+        },
+        {
+          "id": "science-5",
+          "name": "Earth and Space Science",
+          "lessons": []
+        }
       ]
     },
     {
       "id": "technology",
       "name": "Technology and Computing",
       "topics": [
-        "Computer Fundamentals",
-        "Programming",
-        "Data and Information",
-        "Digital Citizenship",
-        "Engineering"
+        {
+          "id": "technology-1",
+          "name": "Computer Fundamentals",
+          "lessons": []
+        },
+        {
+          "id": "technology-2",
+          "name": "Programming",
+          "lessons": []
+        },
+        {
+          "id": "technology-3",
+          "name": "Data and Information",
+          "lessons": []
+        },
+        {
+          "id": "technology-4",
+          "name": "Digital Citizenship",
+          "lessons": []
+        },
+        {
+          "id": "technology-5",
+          "name": "Engineering",
+          "lessons": []
+        }
       ]
     },
     {
       "id": "language",
       "name": "Languages and Communication",
       "topics": [
-        "Reading",
-        "Writing",
-        "Grammar",
-        "Literature",
-        "Speaking and Listening"
+        {
+          "id": "language-1",
+          "name": "Reading",
+          "lessons": []
+        },
+        {
+          "id": "language-2",
+          "name": "Writing",
+          "lessons": []
+        },
+        {
+          "id": "language-3",
+          "name": "Grammar",
+          "lessons": []
+        },
+        {
+          "id": "language-4",
+          "name": "Literature",
+          "lessons": []
+        },
+        {
+          "id": "language-5",
+          "name": "Speaking and Listening",
+          "lessons": []
+        }
       ]
     },
     {
       "id": "social-studies",
       "name": "Social Studies",
       "topics": [
-        "History",
-        "Geography",
-        "Civics",
-        "Economics",
-        "Culture and Society"
+        {
+          "id": "social-studies-1",
+          "name": "History",
+          "lessons": []
+        },
+        {
+          "id": "social-studies-2",
+          "name": "Geography",
+          "lessons": []
+        },
+        {
+          "id": "social-studies-3",
+          "name": "Civics",
+          "lessons": []
+        },
+        {
+          "id": "social-studies-4",
+          "name": "Economics",
+          "lessons": []
+        },
+        {
+          "id": "social-studies-5",
+          "name": "Culture and Society",
+          "lessons": []
+        }
       ]
     },
     {
       "id": "arts",
       "name": "Arts and Culture",
       "topics": [
-        "Visual Arts",
-        "Music",
-        "Performance",
-        "Media Literacy",
-        "Design"
+        {
+          "id": "arts-1",
+          "name": "Visual Arts",
+          "lessons": []
+        },
+        {
+          "id": "arts-2",
+          "name": "Music",
+          "lessons": []
+        },
+        {
+          "id": "arts-3",
+          "name": "Performance",
+          "lessons": []
+        },
+        {
+          "id": "arts-4",
+          "name": "Media Literacy",
+          "lessons": []
+        },
+        {
+          "id": "arts-5",
+          "name": "Design",
+          "lessons": []
+        }
       ]
     },
     {
       "id": "health-pe",
       "name": "Health and Physical Education",
       "topics": [
-        "Health Literacy",
-        "Movement",
-        "Sports",
-        "Safety",
-        "Well-being"
+        {
+          "id": "health-pe-1",
+          "name": "Health Literacy",
+          "lessons": []
+        },
+        {
+          "id": "health-pe-2",
+          "name": "Movement",
+          "lessons": []
+        },
+        {
+          "id": "health-pe-3",
+          "name": "Sports",
+          "lessons": []
+        },
+        {
+          "id": "health-pe-4",
+          "name": "Safety",
+          "lessons": []
+        },
+        {
+          "id": "health-pe-5",
+          "name": "Well-being",
+          "lessons": []
+        }
       ]
     }
   ]
