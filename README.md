@@ -25,7 +25,7 @@ Open http://127.0.0.1:8000. API documentation is available at http://127.0.0.1:8
 
 SERYEN's knowledge feature has three connected parts:
 
-1. **Structured catalog** — starter subject/topic taxonomy in `knowledge/catalog.json`. This is an organizational framework, not a populated curriculum.
+1. **Structured catalog** — starter subject/topic/lesson hierarchy in `knowledge/catalog.json`. Lessons can be created and listed through the API; the starter catalog itself does not pretend to contain a complete curriculum.
 2. **Reference library** — educational documents are stored in SQLite with title, subject, topic, author, publisher, URL, publication year, and description metadata.
 3. **Retrieval-augmented generation (RAG)** — documents are split into overlapping text chunks, indexed with SQLite FTS5 when available, retrieved for relevant chat prompts, and returned as source citations in the API and chat interface.
 
