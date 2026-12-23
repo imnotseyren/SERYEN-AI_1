@@ -15,7 +15,7 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install test dependency
-        run: python -m pip install --upgrade pytest
-      - name: Run core tests
+      - name: Install API and test dependencies
+        run: python -m pip install --upgrade pytest fastapi httpx pydantic
+      - name: Run test suite
         run: python -m pytest -q
