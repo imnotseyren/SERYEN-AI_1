@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_DB = ROOT / "data" / "sery en_knowledge.db".replace(" ", "")
+DEFAULT_DB = ROOT / "data" / "ser yen_knowledge.db".replace(" ", "")
 CATALOG_PATH = Path(__file__).with_name("catalog.json")
 
 
