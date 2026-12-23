@@ -5,7 +5,15 @@ Usage: python scripts/smoke_test_model.py
 The first run may download the configured Hugging Face model. This test uses
 the actual configured model and is intentionally separate from lightweight CI.
 """
+from pathlib import Path
+import sys
 from time import perf_counter
+
+# Running this file directly puts scripts/ on sys.path, not the repository
+# root. Add the root so the core/, models/, and config/ packages are importable.
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 from core.identity import SYSTEM_PROMPT
 from models.model_config import GENERATION_CONFIG, MODEL_NAME
