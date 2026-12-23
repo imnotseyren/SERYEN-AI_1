@@ -36,7 +36,7 @@ To verify actual model loading and generation independently of the lightweight m
 python scripts/smoke_test_model.py
 ```
 
-This downloads the configured Hugging Face model on first use if it is not already cached, loads it on the available device, sends a short identity prompt through the real generation path, and reports load time and approximate generation speed. A successful run ends with `REAL MODEL SMOKE TEST: PASSED`. It requires sufficient memory and may take several minutes on CPU.
+This downloads the configured Hugging Face model on first use if it is not already cached, loads it on the available device, sends a short identity prompt through the real generation path, and reports load time and approximate generation speed. A successful run ends with `REAL MODEL SMOKE TEST: PASSED`. It requires sufficient memory and may take several minutes on CPU. The repository also has a separate GitHub Actions workflow (`SERYEN Real Model Smoke Test`) that runs this check on relevant pushes or can be started manually from the Actions tab.
 
 ## Configuration
 
