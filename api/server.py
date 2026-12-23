@@ -10,8 +10,7 @@ from api.schemas import ChatRequest, ChatResponse, HealthResponse
 from config.settings import settings
 from core.conversation import conversation_store
 from core.identity import SERYEN_NAME, SERYEN_VERSION
-from core.response_engine import respond
-from models import model_loader
+from core.response_engine import is_model_loaded, respond
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONTEND = ROOT / "frontend"
@@ -32,7 +31,7 @@ def health():
         assistant=SERYEN_NAME,
         version=SERYEN_VERSION,
         model=settings.model_name,
-        model_loaded=model_loader._model is not None,
+        model_loaded=is_model_loaded(),
     )
 
 
