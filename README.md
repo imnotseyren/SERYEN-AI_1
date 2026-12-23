@@ -31,6 +31,16 @@ SERYEN's knowledge feature has three connected parts:
 
 The database is created automatically at `data/seryen_knowledge.db`. It is local runtime data and is not committed to Git. Back it up if you add documents you want to keep.
 
+### Load the original starter lessons
+
+The repository includes 35 short, original introductory lessons covering every starter topic in `knowledge/catalog.json`. These are SERYEN/ORION-authored learning materials, not third-party publications or independently verified reference works. Load them into the local SQLite library with:
+
+```bash
+python scripts/seed_knowledge.py
+```
+
+The seeder is safe to run more than once: it skips lesson titles already present. The lessons then become searchable RAG material. Add external references separately, with accurate attribution and permission to store their text.
+
 ### Add a reference document
 
 Use the local API or interactive API docs at http://127.0.0.1:8000/docs:
