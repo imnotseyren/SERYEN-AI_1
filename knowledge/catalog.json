@@ -1,0 +1,83 @@
+{
+  "version": "1.0",
+  "description": "Starter taxonomy for organizing SERYEN educational knowledge. This is a structure, not populated lesson content.",
+  "subjects": [
+    {
+      "id": "mathematics",
+      "name": "Mathematics",
+      "topics": [
+        "Number and Operations",
+        "Algebra",
+        "Geometry",
+        "Measurement",
+        "Statistics and Probability"
+      ]
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "topics": [
+        "Scientific Inquiry",
+        "Biology",
+        "Chemistry",
+        "Physics",
+        "Earth and Space Science"
+      ]
+    },
+    {
+      "id": "technology",
+      "name": "Technology and Computing",
+      "topics": [
+        "Computer Fundamentals",
+        "Programming",
+        "Data and Information",
+        "Digital Citizenship",
+        "Engineering"
+      ]
+    },
+    {
+      "id": "language",
+      "name": "Languages and Communication",
+      "topics": [
+        "Reading",
+        "Writing",
+        "Grammar",
+        "Literature",
+        "Speaking and Listening"
+      ]
+    },
+    {
+      "id": "social-studies",
+      "name": "Social Studies",
+      "topics": [
+        "History",
+        "Geography",
+        "Civics",
+        "Economics",
+        "Culture and Society"
+      ]
+    },
+    {
+      "id": "arts",
+      "name": "Arts and Culture",
+      "topics": [
+        "Visual Arts",
+        "Music",
+        "Performance",
+        "Media Literacy",
+        "Design"
+      ]
+    },
+    {
+      "id": "health-pe",
+      "name": "Health and Physical Education",
+      "topics": [
+        "Health Literacy",
+        "Movement",
+        "Sports",
+        "Safety",
+        "Well-being"
+      ]
+    }
+  ]
+}
