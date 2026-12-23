@@ -33,3 +33,20 @@ def test_catalog_has_structured_subjects():
     catalog = KnowledgeLibrary.catalog()
     assert catalog["subjects"]
     assert any(subject["name"] == "Mathematics" for subject in catalog["subjects"])
+
+
+def test_lesson_is_structured_and_searchable(tmp_path):
+    library = KnowledgeLibrary(tmp_path / "lessons.db")
+    lesson = library.add_lesson(
+        title="The Water Cycle",
+        content="The water cycle includes evaporation, condensation, and precipitation.",
+        subject="Science",
+        topic="Earth Science",
+        summary="An introduction to the movement of water through Earth's systems.",
+        learning_objectives=["Name the main stages", "Explain evaporation"],
+    )
+    assert lesson["subject"] == "Science"
+    assert lesson["topic"] == "Earth Science"
+    listed = library.list_lessons(subject="Science")
+    assert listed[0]["learning_objectives"] == ["Name the main stages", "Explain evaporation"]
+    assert library.search("condensation precipitation")[0]["title"] == "The Water Cycle"
