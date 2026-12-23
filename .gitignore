@@ -9,3 +9,6 @@ venv/
 SERYEN_AI_CACHE/
 models/cache/
 .DS_Store
+
+# Local educational knowledge database and runtime data
+data/
